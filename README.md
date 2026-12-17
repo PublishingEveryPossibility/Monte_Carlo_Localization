@@ -1,9 +1,13 @@
-Created a LIDAR sensor to detect the walls by sending out 5 beams in front to check the distance until obstruction. This model generates 100 random hypothesis about the agents position within a 100 x 100 map. This map contains two vertical walls with the particles updating by self-assigning weights. The initial code was changed to ensure the dx and dy were not exceeding the indicated indices within the environment.
+# Monte Carlo localization on a known map
 
-Can be used for Drones, Robotics, UAVs, AR, and Search and Rescue Agents
+Can five distance readings locate a robot between two walls? The notebook places a robot at (50, 50) on a 100 × 100 grid. Five simulated beams span 90 degrees. Each candidate position predicts its own readings, and closer matches receive more weight.
 
-IMPROVEMENTS
--motion
--noise
--animate filter in real time
--3D grid
+## Run the notebook
+
+Open [Week_4.ipynb](Week_4.ipynb) in a Python 3 Jupyter environment. Install the dependencies in a notebook cell with `%pip install numpy matplotlib`. Run the cells in order.
+
+The algorithm starts with 100 random particles and resamples them once. Blue points show the resampled positions. Red marks their mean. Compare the estimate with (50, 50) over several runs.
+
+## Limits of the simulation
+
+The map and heading are fixed. Different positions can produce similar readings, and averaging two clusters can put the estimate between them. If all weights underflow to zero, normalization fails. A stable update can subtract the largest log weight before exponentiation.
